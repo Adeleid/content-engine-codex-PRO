@@ -8,7 +8,7 @@ const publicDir = path.join(__dirname, "public");
 const memoryDir = path.join(root, ".auto-memory");
 const profilesDir = path.join(memoryDir, "profiles");
 const activeProfilePath = path.join(memoryDir, "active-profile.txt");
-const port = Number(process.env.PORT || 3131);
+const port = Number(process.env.PORT || 8787);
 const host = process.env.HOST || "127.0.0.1";
 const profileFields = [
   "معرف الهوية",
