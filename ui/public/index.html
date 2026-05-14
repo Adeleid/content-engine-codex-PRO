@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Content Engine UI</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="mark">a</span>
+      <div>
+        <strong>Content Engine</strong>
+        <small>واجهة محلية</small>
+      </div>
+    </div>
+
+    <section>
+      <div class="panel-title">
+        <h2>هوية البراند</h2>
+        <button id="edit-profile" class="mini-btn" type="button">تعديل</button>
+      </div>
+      <div class="profile-switcher">
+        <select id="profile-select" aria-label="اختيار الهوية"></select>
+        <button id="new-profile" class="mini-btn" type="button">هوية جديدة</button>
+      </div>
+      <div id="profile" class="profile-cards">تحميل...</div>
+    </section>
+
+    <section>
+      <h2>اختصارات</h2>
+      <button data-prompt="مكينة محتوى">مكينة محتوى</button>
+      <button data-prompt="أخبار">أخبار</button>
+      <button data-prompt="اعمل كاروسيل 6 شرائح عن: ">كاروسيل جديد</button>
+    </section>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1>اكتب طلبك هنا بدل التيرمنال</h1>
+        <p>الطلبات تشتغل عبر Codex داخل نفس فولدر المشروع، وتدعم البث المباشر.</p>
+      </div>
+      <div class="header-actions">
+        <button id="open-outputs" class="btn-secondary">مخرجات النظام</button>
+        <button id="clear-history" class="btn-secondary">مسح المحادثة</button>
+        <button id="refresh">تحديث الملفات</button>
+      </div>
+    </header>
+
+    <section class="chat" id="chat"></section>
+
+    <form id="form" class="composer">
+      <textarea id="message" rows="4" placeholder="مثال: اعمل كاروسيل 6 شرائح عن الذكاء الاصطناعي في التصميم"></textarea>
+      <button type="submit">تشغيل</button>
+    </form>
+
+    <section class="latest-output" id="latest-output" hidden>
+      <div class="latest-head">
+        <strong>آخر مخرجات</strong>
+        <a id="download-latest" class="download-link" href="#" target="_blank" hidden>تحميل بالكامل</a>
+      </div>
+      <div id="latest-preview" class="latest-preview"></div>
+    </section>
+  </main>
+
+  <dialog id="outputs-dialog" class="outputs-dialog">
+    <div class="outputs-panel">
+      <div class="modal-head">
+        <div>
+          <h2>مخرجات النظام</h2>
+          <p>كل الملفات اللي اتولدت من النظام محفوظة هنا.</p>
+        </div>
+        <button id="close-outputs" class="icon-btn" type="button">×</button>
+      </div>
+      <div class="section-title">
+        <h2>الملفات</h2>
+        <span id="count"></span>
+      </div>
+      <div id="files" class="files"></div>
+    </div>
+  </dialog>
+
+  <dialog id="profile-dialog" class="profile-dialog">
+    <form id="profile-form" method="dialog">
+      <div class="modal-head">
+        <div>
+          <h2>تعديل الهوية</h2>
+          <p>أي تعديل هنا بيتحفظ في الهوية النشطة. تغيير الهوية من القائمة يغير أساس كل الشغل الجديد.</p>
+        </div>
+        <button id="close-profile" class="icon-btn" type="button">×</button>
+      </div>
+      <div id="profile-fields" class="profile-form-grid"></div>
+      <label class="logo-upload">
+        <span>رفع/تغيير اللوجو</span>
+        <input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+      </label>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancel-profile" type="button">إلغاء</button>
+        <button type="submit">حفظ الهوية</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

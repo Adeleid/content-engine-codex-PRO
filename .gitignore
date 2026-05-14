@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+__MACOSX/
+.env
+.env.*
+logs/
+npm-debug.log*
+
+# Generated runtime files
+outputs/*
+!outputs/.gitkeep
+.auto-memory/chat-history.json
+brand-assets/profiles/*
+!brand-assets/.gitkeep
